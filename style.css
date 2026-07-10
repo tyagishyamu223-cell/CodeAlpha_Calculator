@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  --bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  --panel: rgba(15, 23, 42, 0.85);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --operator: linear-gradient(135deg, #f59e0b, #fb923c);
+  --action: linear-gradient(135deg, #475569, #334155);
+  --equals: linear-gradient(135deg, #34d399, #10b981);
+  --shadow: 0 24px 60px rgba(2, 8, 23, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 1.5rem;
+}
+
+.app-shell {
+  width: min(100%, 420px);
+}
+
+.calculator {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.display-panel {
+  background: rgba(15, 23, 42, 0.7);
+  border-radius: 20px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.display-expression {
+  color: var(--muted);
+  min-height: 1.2rem;
+  font-size: 0.95rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.display {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 700;
+  text-align: right;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 18px;
+  min-height: 64px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.2);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.btn:active,
+.btn.pressed {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 6px 12px rgba(15, 23, 42, 0.2);
+}
+
+.number {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.operator {
+  background: var(--operator);
+}
+
+.action {
+  background: var(--action);
+}
+
+.equals {
+  background: var(--equals);
+}
+
+.decimal {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.8rem;
+  }
+
+  .calculator {
+    padding: 0.9rem;
+    border-radius: 22px;
+  }
+
+  .display-panel {
+    min-height: 100px;
+  }
+
+  .btn {
+    min-height: 58px;
+    font-size: 1rem;
+  }
+}
